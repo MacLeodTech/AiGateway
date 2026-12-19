@@ -1,0 +1,11 @@
+# Extend the default rules. The only allowlisted paths are test files: this is a DLP gateway, so its tests
+# contain fake API keys and JWTs on purpose (to prove they are detected and redacted).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "fake credentials used as test fixtures"
+paths = [
+  '''internal/config/load_test\.go''',
+  '''internal/middleware/secretsscanner/secretsscanner_test\.go''',
+]
